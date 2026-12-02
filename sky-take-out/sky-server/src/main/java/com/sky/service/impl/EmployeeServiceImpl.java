@@ -9,6 +9,7 @@ import com.sky.context.BaseContext;
 import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeLoginDTO;
 import com.sky.dto.EmployeePageQueryDTO;
+import com.sky.dto.PasswordEditDTO;
 import com.sky.entity.Employee;
 import com.sky.exception.AccountLockedException;
 import com.sky.exception.AccountNotFoundException;
@@ -102,12 +103,12 @@ public class EmployeeServiceImpl implements EmployeeService {
      */
     @Override
     public PageResult pageQuery(EmployeePageQueryDTO employeePageQueryDTO) {
-        // limit
+        // limit，此处使用 mybatis 的分页插件 PageHelper 来简化分页代码的开发。底层基于 mybatis 的拦截器实现。
         PageHelper.startPage(employeePageQueryDTO.getPage(),employeePageQueryDTO.getPageSize());
         Page<Employee> page = employeeMapper.pageQuery(employeePageQueryDTO);
         long total = page.getTotal();
         List<Employee> records = page.getResult();
-
+        // 返回数据修改为pageResult类型
         return new PageResult(total,records);
     }
 
@@ -154,5 +155,37 @@ public class EmployeeServiceImpl implements EmployeeService {
         employee.setUpdateTime(LocalDateTime.now());
 
         employeeMapper.update(employee);
+    }
+
+    /**
+     * 修改密码
+     * @param passwordEditDTO
+     */
+    public void editPassword(PasswordEditDTO passwordEditDTO){
+        Long id = BaseContext.getCurrentId();
+        // 根据id查询用户信息
+        Employee employee = employeeMapper.selectById(id);
+
+        // 比对旧密码
+        // 对前端传入的密码进行md5加密，然后再进行比对
+        String password = DigestUtils.md5DigestAsHex(passwordEditDTO.getOldPassword().getBytes());
+        if (!password.equals(employee.getPassword())) {
+            //密码错误
+            throw new PasswordErrorException(MessageConstant.OLD_PASSWORD_ERROR);
+        }
+
+        // 修改新密码
+        Employee newEmployee = new Employee();
+        newEmployee.setId(id);
+
+        // 对新密码加密
+        String newPassword = DigestUtils.md5DigestAsHex(passwordEditDTO.getNewPassword().getBytes());
+        newEmployee.setPassword(newPassword);
+
+        // 设置修改时间和修改人
+        newEmployee.setUpdateUser(BaseContext.getCurrentId());
+        newEmployee.setUpdateTime(LocalDateTime.now());
+
+        employeeMapper.update(newEmployee);
     }
 }

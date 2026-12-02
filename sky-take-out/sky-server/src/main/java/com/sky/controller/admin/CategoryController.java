@@ -64,4 +64,17 @@ public class CategoryController {
         return Result.success();
     }
 
+    /**
+     * 启用禁用分类
+     * @param status
+     * @param id
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    @ApiOperation("启用禁用分类")
+    private Result CategoryStatus(@PathVariable Integer status,Long id ){
+        categoryService.CategoryStatus(status,id);
+        return Result.success();
+    }
+
 }

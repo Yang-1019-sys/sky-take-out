@@ -24,4 +24,11 @@ public interface CategoryService {
      * @param id
      */
     void deleteById(Long id);
+
+    /**
+     * 启用禁用分类
+     * @param status
+     * @param id
+     */
+    void CategoryStatus(Integer status, Long id);
 }

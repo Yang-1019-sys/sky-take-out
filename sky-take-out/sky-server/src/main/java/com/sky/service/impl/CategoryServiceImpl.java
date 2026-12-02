@@ -89,4 +89,20 @@ public class CategoryServiceImpl implements CategoryService {
         // 删除
         categoryMapper.deleteById(id);
     }
+
+    /**
+     * 启用禁用分类
+     * @param status
+     * @param id
+     */
+    @Override
+    public void CategoryStatus(Integer status, Long id) {
+        Category category = new Category();
+        category.setStatus(status);
+        category.setId(id);
+        category.setUpdateUser(BaseContext.getCurrentId());
+        category.setUpdateTime(LocalDateTime.now());
+
+        categoryMapper.update(category);
+    }
 }

@@ -1,7 +1,9 @@
 package com.sky.controller.admin;
 
 import com.sky.dto.CategoryDTO;
+import com.sky.dto.CategoryPageQueryDTO;
 import com.sky.properties.JwtProperties;
+import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.CategoryService;
 import io.swagger.annotations.Api;
@@ -25,11 +27,28 @@ public class CategoryController {
     @Autowired
     private JwtProperties jwtProperties;
 
+    /**
+     * 新增分类
+     * @param categoryDTO
+     * @return
+     */
     @PostMapping
     @ApiOperation("新增分类")
     private Result add(@RequestBody CategoryDTO categoryDTO){
         categoryService.addCategory(categoryDTO);
         return Result.success();
+    }
+
+    /**
+     * 分类分页查询
+     * @param categoryPageQueryDTO
+     * @return
+     */
+    @GetMapping("/page")
+    @ApiOperation("分类分页查询")
+    private Result<PageResult> page(CategoryPageQueryDTO categoryPageQueryDTO){
+        PageResult pageResult = categoryService.pageQuery(categoryPageQueryDTO);
+        return Result.success(pageResult);
     }
 
 }

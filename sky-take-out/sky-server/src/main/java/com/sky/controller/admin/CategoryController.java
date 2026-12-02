@@ -51,4 +51,17 @@ public class CategoryController {
         return Result.success(pageResult);
     }
 
+
+    /**
+     * 根据id删除分类
+     * @param id
+     * @return
+     */
+    @DeleteMapping
+    @ApiOperation("根据id删除分类")
+    private Result deleteById(Long id){
+        categoryService.deleteById(id);
+        return Result.success();
+    }
+
 }

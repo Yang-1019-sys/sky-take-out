@@ -30,4 +30,10 @@ public interface DishMapper {
      * @return
      */
     Page<DishVO> pageQuery(DishPageQueryDTO dishPageQueryDTO);
+
+    /**
+     * 菜品起售停售
+     * @param dish
+     */
+    void update(Dish dish);
 }

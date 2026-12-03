@@ -18,4 +18,12 @@ public interface DishService {
      * @return
      */
     PageResult pageQuery(DishPageQueryDTO dishPageQueryDTO);
+
+    /**
+     * 菜品起售停售
+     *
+     * @param id
+     * @param status
+     */
+    void dishStatus(Long id, Integer status);
 }

@@ -39,6 +39,7 @@ public class DishServiceImpl implements DishService {
         dish.setCreateUser(BaseContext.getCurrentId());
 
         dishMapper.add(dish);
+
     }
 
     /**
@@ -52,5 +53,18 @@ public class DishServiceImpl implements DishService {
         Page<DishVO> page = dishMapper.pageQuery(dishPageQueryDTO);
         PageResult pageResult = new PageResult(page.getTotal(), page.getResult());
         return pageResult;
+    }
+
+    /**
+     * 菜品起售停售
+     * @param id
+     * @param status
+     */
+    @Override
+    public void dishStatus(Long id, Integer status) {
+        Dish dish = new Dish();
+        dish.setStatus(status);
+        dish.setId(id);
+        dishMapper.update(dish);
     }
 }

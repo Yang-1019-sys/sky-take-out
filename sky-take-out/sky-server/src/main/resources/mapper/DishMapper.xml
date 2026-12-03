@@ -27,4 +27,14 @@
         </where>
         order by d.create_time desc
     </select>
+
+    <update id="update">
+        UPDATE dish 
+        <set>
+            <if test="status != null">
+                status = #{status}
+            </if>
+        </set>
+        WHERE id=#{id}
+    </update>
 </mapper>

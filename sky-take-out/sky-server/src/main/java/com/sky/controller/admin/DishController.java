@@ -46,4 +46,16 @@ public class DishController {
         PageResult pageResult = dishService.pageQuery(dishPageQueryDTO);
         return Result.success(pageResult);
     }
+
+    /**
+     * 菜品起售停售
+     * @param status
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    @ApiOperation("菜品起售停售")
+    private Result dishStatus(@PathVariable Integer status, Long id){
+        dishService.dishStatus(id,status);
+        return Result.success();
+    }
 }

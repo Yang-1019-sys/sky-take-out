@@ -31,4 +31,10 @@ public interface CategoryService {
      * @param id
      */
     void CategoryStatus(Integer status, Long id);
+
+    /**
+     * 修改分类
+     * @param categoryDTO
+     */
+    void CategoryUpdate(CategoryDTO categoryDTO);
 }

@@ -13,6 +13,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * 分类管理
  */
@@ -78,6 +80,7 @@ public class CategoryController {
         return Result.success();
     }
 
+
     /**
      * 修改分类
      * @param categoryDTO
@@ -88,5 +91,16 @@ public class CategoryController {
     private Result CategoryUpdate(@RequestBody CategoryDTO categoryDTO){
         categoryService.CategoryUpdate(categoryDTO);
         return Result.success();
+    }
+
+    /**
+     * 根据类型查询分类
+     * @return
+     */
+    @GetMapping("/list")
+    @ApiOperation("根据类型查询分类")
+    private Result<List<Category>> getCategoryByType(Integer type){
+        List<Category> categories = categoryService.getCategoryByType(type);
+        return Result.success(categories);
     }
 }

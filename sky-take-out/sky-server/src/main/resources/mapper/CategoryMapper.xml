@@ -19,7 +19,7 @@
                 and type = #{type}
             </if>
         </where>
-        ORDER BY create_time DESC
+        ORDER BY sort ASC, create_time DESC
     </select>
 
     <update id="update">
@@ -45,5 +45,16 @@
             </if>
         </set>
         WHERE id = #{id}
-    </update>    
+    </update>
+
+    <select id="getCategoryByType" resultType="com.sky.entity.Category">
+        select * from category
+        <where>
+            <if test="type != null">
+                and type = #{type}
+            </if>
+        </where>
+        ORDER BY sort ASC, create_time DESC
+    </select>
+
 </mapper>

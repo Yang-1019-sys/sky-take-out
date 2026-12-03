@@ -8,5 +8,16 @@ import java.util.List;
 @Mapper
 public interface DishMapper {
 
+    /**
+     * 根据分类id查询菜品
+     * @param id
+     * @return
+     */
     List<Dish> getByCateId(Long id);
+
+    /**
+     * 新增菜品
+     * @param dish
+     */
+    void add(Dish dish);
 }

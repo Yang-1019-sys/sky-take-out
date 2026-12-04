@@ -48,12 +48,10 @@
     </update>
 
     <select id="getCategoryByType" resultType="com.sky.entity.Category">
-        select * from category
-        <where>
-            <if test="type != null">
-                and type = #{type}
-            </if>
-        </where>
+        select * from category where status = 1
+        <if test="type != null">
+            and type = #{type}
+        </if>
         ORDER BY sort ASC, create_time DESC
     </select>
 

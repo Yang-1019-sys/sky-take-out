@@ -6,6 +6,8 @@ import com.sky.constant.StatusConstant;
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
+import com.sky.entity.DishFlavor;
+import com.sky.mapper.DishFlavorMapper;
 import com.sky.mapper.DishMapper;
 import com.sky.result.PageResult;
 import com.sky.service.DishService;
@@ -13,30 +15,45 @@ import com.sky.vo.DishVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class DishServiceImpl implements DishService {
 
     @Autowired
     private DishMapper dishMapper;
+    @Autowired
+    private DishFlavorMapper dishFlavorMapper;
+
 
     /**
      * 新增菜品
      * @param dishDTO
      */
     @Override
+    @Transactional
     public void add(DishDTO dishDTO) {
+        // 新建菜品
         Dish dish = new Dish();
         BeanUtils.copyProperties(dishDTO,dish);
-
         // 状态，默认停售
         dish.setStatus(StatusConstant.DISABLE);
-//        // 创建时间，创建人
-//        dish.setCreateTime(LocalDateTime.now());
-//        dish.setCreateUser(BaseContext.getCurrentId());
 
         dishMapper.add(dish);
+        // 获取数据回显的id
+        Long id = dish.getId();
+        // 新建菜品口味，一个菜品有多个口味，批处理
+        List<DishFlavor> flavorList = dishDTO.getFlavors();
+        // 判断口味是否为空
+        if(flavorList != null || flavorList.size() > 0){
+            for (DishFlavor flavor:flavorList){
+                flavor.setDishId(id);
+            }
+        }
 
+        dishFlavorMapper.addDishFlavors(flavorList);
     }
 
     /**

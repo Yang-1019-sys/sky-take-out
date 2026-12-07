@@ -15,10 +15,10 @@ public interface DishMapper {
 
     /**
      * 根据分类id查询菜品
-     * @param id
+     * @param categoryId
      * @return
      */
-    List<Dish> getByCateId(Long id);
+    List<Dish> getByCateId(Long categoryId);
 
     /**
      * 新增菜品

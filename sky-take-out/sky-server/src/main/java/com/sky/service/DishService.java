@@ -26,4 +26,10 @@ public interface DishService {
      * @param status
      */
     void dishStatus(Long id, Integer status);
+
+    /**
+     * 修改菜品
+     * @param dishDTO
+     */
+    void updateDish(DishDTO dishDTO);
 }

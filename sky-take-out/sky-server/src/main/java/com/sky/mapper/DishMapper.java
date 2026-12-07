@@ -35,7 +35,7 @@ public interface DishMapper {
     Page<DishVO> pageQuery(DishPageQueryDTO dishPageQueryDTO);
 
     /**
-     * 菜品起售停售
+     * 修改菜品
      * @param dish
      */
     @AutoFill(OperationType.UPDATE)

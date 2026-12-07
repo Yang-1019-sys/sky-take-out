@@ -81,4 +81,31 @@ public class DishServiceImpl implements DishService {
         dish.setId(id);
         dishMapper.update(dish);
     }
+
+    /**
+     * 修改菜品
+     * @param dishDTO
+     */
+    @Override
+    public void updateDish(DishDTO dishDTO) {
+        // 修改菜品
+        Dish dish = new Dish();
+        BeanUtils.copyProperties(dishDTO,dish);
+        dishMapper.update(dish);
+
+        // 修改口味
+        // 先删除
+        dishFlavorMapper.deleteByDishId(dish.getId());
+
+        // 再新增
+        // 菜品口味，一个菜品有多个口味，批处理
+        List<DishFlavor> flavorList = dishDTO.getFlavors();
+        // 判断口味是否为空
+        if(flavorList != null || flavorList.size() > 0){
+            for (DishFlavor flavor:flavorList){
+                flavor.setDishId(dish.getId());
+            }
+        }
+        dishFlavorMapper.addDishFlavors(flavorList);
+    }
 }

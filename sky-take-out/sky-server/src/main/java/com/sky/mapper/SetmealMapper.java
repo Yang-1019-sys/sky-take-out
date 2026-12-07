@@ -34,4 +34,10 @@ public interface SetmealMapper {
      * @return
      */
     Page<SetmealVO> setmealQuery(SetmealPageQueryDTO setmealPageQueryDTO);
+
+    /**
+     * 套餐起售停售
+     * @param setmeal
+     */
+    void update(Setmeal setmeal);
 }

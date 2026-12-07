@@ -18,4 +18,11 @@ public interface SetmealService {
      * @return
      */
     PageResult setmealQuery(SetmealPageQueryDTO setmealPageQueryDTO);
+
+    /**
+     * 套餐起售停售
+     * @param status
+     * @param id
+     */
+    void setmealStatus(Integer status, Long id);
 }

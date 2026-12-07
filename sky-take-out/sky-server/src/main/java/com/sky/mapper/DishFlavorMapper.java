@@ -9,20 +9,30 @@ import java.util.List;
 public interface DishFlavorMapper {
     /**
      * 新增菜品口味（批处理）
+     *
      * @param flavorList
      */
     void addDishFlavors(List<DishFlavor> flavorList);
 
     /**
      * 根据dishId删除口味
+     *
      * @param dishId
      */
     void deleteByDishId(Long dishId);
 
     /**
      * 根据dishId查询当前菜品口味
-     * @param id
+     *
+     * @param dishId
      * @return
      */
     List<DishFlavor> getByDishId(Long dishId);
+
+    /**
+     * 根据dishIds批量删除口味
+     *
+     * @param dishIds
+     */
+    void deleteByDishIds(List<Long> dishIds);
 }

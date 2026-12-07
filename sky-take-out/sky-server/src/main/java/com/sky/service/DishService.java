@@ -50,4 +50,10 @@ public interface DishService {
      * @return
      */
     List<Dish> getByCateId(Long categoryId);
+
+    /**
+     * 根据id批量删除菜品
+     * @param ids
+     */
+    void deleteByIds(List<Long> ids);
 }

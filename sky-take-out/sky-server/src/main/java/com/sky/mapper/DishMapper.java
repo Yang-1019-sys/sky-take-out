@@ -47,4 +47,10 @@ public interface DishMapper {
      * @return
      */
     Dish getById(Long id);
+
+    /**
+     * 根据ids批量删除
+     * @param ids
+     */
+    void deleteByIds(List<Long> ids);
 }

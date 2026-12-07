@@ -98,4 +98,16 @@ public class DishController {
         List<Dish> dishList = dishService.getByCateId(categoryId);
         return Result.success(dishList);
     }
+
+    /**
+     * 根据id批量删除菜品
+     * @param ids
+     * @return
+     */
+    @DeleteMapping
+    @ApiOperation("批量删除菜品")
+    private Result deleteByIds(@RequestParam List<Long> ids){
+        dishService.deleteByIds(ids);
+        return Result.success();
+    }
 }

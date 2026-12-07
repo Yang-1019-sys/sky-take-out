@@ -57,4 +57,12 @@
     <select id="getById" resultType="com.sky.entity.Dish">
         select * from dish where id = #{id}
     </select>
+
+    <delete id="deleteByIds">
+        delete from dish where id in
+        <foreach collection="ids" open="(" close=")" separator="," item="id">
+            #{id}
+        </foreach>
+    </delete>
+
 </mapper>

@@ -53,4 +53,8 @@
         </set>
         WHERE id=#{id}
     </update>
+
+    <select id="getById" resultType="com.sky.entity.Dish">
+        select * from dish where id = #{id}
+    </select>
 </mapper>

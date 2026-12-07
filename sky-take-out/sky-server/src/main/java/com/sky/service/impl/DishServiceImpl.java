@@ -47,13 +47,12 @@ public class DishServiceImpl implements DishService {
         // 新建菜品口味，一个菜品有多个口味，批处理
         List<DishFlavor> flavorList = dishDTO.getFlavors();
         // 判断口味是否为空
-        if(flavorList != null || flavorList.size() > 0){
+        if(flavorList != null && flavorList.size() > 0){
             for (DishFlavor flavor:flavorList){
                 flavor.setDishId(id);
             }
+            dishFlavorMapper.addDishFlavors(flavorList);
         }
-
-        dishFlavorMapper.addDishFlavors(flavorList);
     }
 
     /**
@@ -87,6 +86,7 @@ public class DishServiceImpl implements DishService {
      * @param dishDTO
      */
     @Override
+    @Transactional
     public void updateDish(DishDTO dishDTO) {
         // 修改菜品
         Dish dish = new Dish();
@@ -101,11 +101,30 @@ public class DishServiceImpl implements DishService {
         // 菜品口味，一个菜品有多个口味，批处理
         List<DishFlavor> flavorList = dishDTO.getFlavors();
         // 判断口味是否为空
-        if(flavorList != null || flavorList.size() > 0){
+        if(flavorList != null && flavorList.size() > 0){
             for (DishFlavor flavor:flavorList){
                 flavor.setDishId(dish.getId());
             }
+            dishFlavorMapper.addDishFlavors(flavorList);
         }
-        dishFlavorMapper.addDishFlavors(flavorList);
+    }
+
+    /**
+     * 根据id查询菜品
+     * @param id
+     * @return
+     */
+    @Override
+    public DishVO getById(Long id) {
+        // 查询菜品表
+        Dish dish = dishMapper.getById(id);
+        // 查询口味表
+        List<DishFlavor> dishFlavorList = dishFlavorMapper.getByDishId(id);
+
+        // 处理得到的数据
+        DishVO dishVO = new DishVO();
+        BeanUtils.copyProperties(dish,dishVO);
+        dishVO.setFlavors(dishFlavorList);
+        return dishVO;
     }
 }

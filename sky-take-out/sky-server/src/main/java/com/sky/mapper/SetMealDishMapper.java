@@ -20,4 +20,10 @@ public interface SetMealDishMapper {
      * @param setmealDishList
      */
     void addDishes(List<SetmealDish> setmealDishList);
+
+    /**
+     * 通过setmeal批量删除
+     * @param seatmealIds
+     */
+    void deleteBySetmealIds(List<Long> seatmealIds);
 }

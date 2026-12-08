@@ -8,6 +8,7 @@
         VALUES (#{categoryId},#{name},#{price},#{status},#{description},#{image},#{createTime},#{updateTime},#{createUser},#{updateUser})
     </insert>
 
+
     <select id="setmealQuery" resultType="com.sky.vo.SetmealVO">
         select s.*,c.name as categoryName from setmeal s join category c on s.category_id = c.id
         <where>
@@ -33,4 +34,16 @@
         </set>
         where id = #{id}
     </update>
+
+    <select id="getById" resultType="com.sky.entity.Setmeal">
+        select * from setmeal where id=#{id}
+    </select>
+
+    <delete id="deleteByIds">
+        delete from setmeal where id in
+        <foreach collection="ids" open="(" close=")" separator="," item="id">
+            #{id}
+        </foreach>
+    </delete>
+
 </mapper>

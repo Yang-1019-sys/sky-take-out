@@ -40,4 +40,17 @@ public interface SetmealMapper {
      * @param setmeal
      */
     void update(Setmeal setmeal);
+
+    /**
+     * 通过id获取套餐
+     * @param id
+     * @return
+     */
+    Setmeal getById(Long id);
+
+    /**
+     * 通过ids批量删除
+     * @param ids
+     */
+    void deleteByIds(List<Long> ids);
 }

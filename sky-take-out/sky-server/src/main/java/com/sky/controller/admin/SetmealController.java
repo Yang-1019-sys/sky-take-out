@@ -83,4 +83,16 @@ public class SetmealController {
         return Result.success(setmealVO);
     }
 
+    /**
+     * 修改套餐
+     * @param setmealDTO
+     * @return
+     */
+    @PutMapping
+    @ApiOperation("修改套餐")
+    private Result setmealUpdate(@RequestBody SetmealDTO setmealDTO){
+        setmealService.setmealUpdate(setmealDTO);
+        return Result.success();
+    }
+
 }

@@ -22,7 +22,7 @@ public interface SetMealDishMapper {
     void addDishes(List<SetmealDish> setmealDishList);
 
     /**
-     * 通过setmeal批量删除
+     * 通过setmealIds批量删除
      * @param seatmealIds
      */
     void deleteBySetmealIds(List<Long> seatmealIds);
@@ -33,4 +33,10 @@ public interface SetMealDishMapper {
      * @return
      */
     List<SetmealDish> getBySetmealId(Long setmealId);
+
+    /**
+     * 通过setmealId删除
+     * @param setmealId
+     */
+    void deleteBySetmealId(Long setmealId);
 }

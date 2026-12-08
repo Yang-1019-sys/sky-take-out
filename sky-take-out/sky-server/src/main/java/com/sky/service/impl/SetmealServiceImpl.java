@@ -117,4 +117,31 @@ public class SetmealServiceImpl implements SetmealService {
         setmealVO.setSetmealDishes(setmealDishList);
         return setmealVO;
     }
+
+    /**
+     * 修改套餐
+     * @param setmealDTO
+     */
+    @Override
+    @Transactional
+    public void setmealUpdate(SetmealDTO setmealDTO) {
+        Setmeal setmeal = new Setmeal();
+        BeanUtils.copyProperties(setmealDTO,setmeal);
+        // 修改套餐
+        setmealMapper.update(setmeal);
+
+        // 删除套餐菜品表
+        setMealDishMapper.deleteBySetmealId(setmeal.getId());
+
+        // 新建套餐菜品，批处理
+        List<SetmealDish> setmealDishList = setmealDTO.getSetmealDishes();
+        // 判断菜品是否为空
+        if(setmealDishList != null && setmealDishList.size()>0) {
+            for (SetmealDish setmealDish : setmealDishList) {
+                setmealDish.setSetmealId(setmeal.getId());
+            }
+            setMealDishMapper.addDishes(setmealDishList);
+        }
+
+    }
 }

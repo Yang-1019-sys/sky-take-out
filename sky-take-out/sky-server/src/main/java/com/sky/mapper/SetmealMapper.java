@@ -36,9 +36,10 @@ public interface SetmealMapper {
     Page<SetmealVO> setmealQuery(SetmealPageQueryDTO setmealPageQueryDTO);
 
     /**
-     * 套餐起售停售
+     * 修改套餐
      * @param setmeal
      */
+    @AutoFill(OperationType.UPDATE)
     void update(Setmeal setmeal);
 
     /**

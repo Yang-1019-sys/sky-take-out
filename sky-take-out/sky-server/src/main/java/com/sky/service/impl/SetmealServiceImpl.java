@@ -6,9 +6,12 @@ import com.sky.constant.MessageConstant;
 import com.sky.constant.StatusConstant;
 import com.sky.dto.SetmealDTO;
 import com.sky.dto.SetmealPageQueryDTO;
+import com.sky.entity.Dish;
 import com.sky.entity.Setmeal;
 import com.sky.entity.SetmealDish;
 import com.sky.exception.DeletionNotAllowedException;
+import com.sky.exception.SetmealEnableFailedException;
+import com.sky.mapper.DishMapper;
 import com.sky.mapper.SetMealDishMapper;
 import com.sky.mapper.SetmealMapper;
 import com.sky.result.PageResult;
@@ -28,6 +31,8 @@ public class SetmealServiceImpl implements SetmealService {
     SetmealMapper setmealMapper;
     @Autowired
     SetMealDishMapper setMealDishMapper;
+    @Autowired
+    DishMapper dishMapper;
 
     /**
      * 新增套餐
@@ -75,11 +80,23 @@ public class SetmealServiceImpl implements SetmealService {
      */
     @Override
     public void setmealStatus(Integer status, Long id) {
+        // 套餐内如果有停售菜品，则套餐无法上架
+        //遍历这个套餐下所有的菜品：
+        //如果其中有任何一道菜是“禁用”状态（比如被下架了）
+        //那就不能把整个套餐“启用”，因为这样会导致套餐中包含了不能卖的菜品
+        //抛出异常提示：“套餐启用失败，包含禁售菜品”
+        if(status == StatusConstant.ENABLE){
+            List<Dish> dishList = dishMapper.getBySetmealId(id);
+            for(Dish dish : dishList){
+                if(dish.getStatus() == StatusConstant.DISABLE){
+                    throw new SetmealEnableFailedException(MessageConstant.SETMEAL_ENABLE_FAILED);
+                }
+            }
+        }
+
         Setmeal setmeal = new Setmeal();
         setmeal.setId(id);
         setmeal.setStatus(status);
-        // 套餐内如果有停售菜品，则套餐无法上架
-
         setmealMapper.update(setmeal);
     }
 

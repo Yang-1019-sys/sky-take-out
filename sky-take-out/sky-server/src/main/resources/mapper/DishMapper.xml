@@ -78,4 +78,8 @@
         </foreach>
     </delete>
 
+    <select id="getBySetmealId" resultType="com.sky.entity.Dish">
+        select d.* from dish d join setmeal_dish sd on d.id = sd.dish_id join setmeal s on sd.setmeal_id = s.id where s.id=#{setmealId}
+    </select>
+
 </mapper>

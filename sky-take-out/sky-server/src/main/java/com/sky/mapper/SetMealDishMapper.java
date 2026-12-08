@@ -26,4 +26,11 @@ public interface SetMealDishMapper {
      * @param seatmealIds
      */
     void deleteBySetmealIds(List<Long> seatmealIds);
+
+    /**
+     * 根据setmealId查询
+     * @param setmealId
+     * @return
+     */
+    List<SetmealDish> getBySetmealId(Long setmealId);
 }

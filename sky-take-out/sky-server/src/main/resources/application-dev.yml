@@ -11,3 +11,8 @@ sky:
     access-key-id: LTAI5t6pWkW1P4SEc6MmeWHL
     access-key-secret: 1Bsg94zryGgVRnQBp4poM18QOsppCB
     bucket-name: sky-take-out-y1019
+  redis:
+    home: localhost
+    password: 123456
+    port: 6379
+    database: 0

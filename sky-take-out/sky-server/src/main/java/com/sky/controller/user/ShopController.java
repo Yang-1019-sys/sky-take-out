@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController("userShopController")
 @RequestMapping("/user/shop")
 @Slf4j
-@Api(tags = "店铺操作接口")
+@Api(tags = "c端-店铺操作接口")
 public class ShopController {
 
     // 设置redis常量

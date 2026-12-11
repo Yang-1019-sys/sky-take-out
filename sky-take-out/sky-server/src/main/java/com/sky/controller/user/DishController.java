@@ -21,7 +21,7 @@ import java.util.List;
 @RestController("userDishController")
 @RequestMapping("/user/dish")
 @Slf4j
-@Api(tags = "菜品相关接口")
+@Api(tags = "c端-菜品相关接口")
 public class DishController {
 
     @Autowired

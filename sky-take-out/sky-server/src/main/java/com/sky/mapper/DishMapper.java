@@ -60,4 +60,11 @@ public interface DishMapper {
      * @return
      */
     List<Dish> getBySetmealId(Long setmealId);
+
+    /**
+     * 根据dish动态查询
+     * @param dish
+     * @return
+     */
+    List<Dish> list(Dish dish);
 }

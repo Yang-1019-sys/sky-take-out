@@ -81,5 +81,28 @@
     <select id="getBySetmealId" resultType="com.sky.entity.Dish">
         select d.* from dish d join setmeal_dish sd on d.id = sd.dish_id join setmeal s on sd.setmeal_id = s.id where s.id=#{setmealId}
     </select>
+    <select id="list" resultType="com.sky.entity.Dish">
+        SELECT d.*, c.name AS categoryName FROM dish d JOIN category c ON c.id = d.category_id
+        <where>
+            <if test="name != null and name != '' ">
+                and d.name like concat('%',#{name},'%')
+            </if>
+            <if test="categoryId != null ">
+                and d.category_id = #{categoryId}
+            </if>
+            <if test="price != null ">
+                and d.price = #{price}
+            </if>
+            <if test="image != null ">
+                and d.image = #{image}
+            </if>
+            <if test="description != null ">
+                and d.description = #{description}
+            </if>
+            <if test="status != null">
+                and d.status = #{status}
+            </if>
+        </where>
+    </select>
 
 </mapper>

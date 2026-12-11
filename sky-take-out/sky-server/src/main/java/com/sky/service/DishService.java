@@ -56,4 +56,11 @@ public interface DishService {
      * @param ids
      */
     void deleteByIds(List<Long> ids);
+
+    /**
+     * 根据分类id查询菜品
+     * @param dish
+     * @return
+     */
+    List<DishVO> userDishlist(Dish dish);
 }

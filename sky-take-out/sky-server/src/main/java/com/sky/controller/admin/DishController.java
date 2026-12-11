@@ -34,7 +34,7 @@ public class DishController {
      */
     @PostMapping
     @ApiOperation("新增菜品")
-    private Result add(@RequestBody DishDTO dishDTO){
+    public Result add(@RequestBody DishDTO dishDTO){
         dishService.add(dishDTO);
         return Result.success();
     }
@@ -46,7 +46,7 @@ public class DishController {
      */
     @GetMapping("/page")
     @ApiOperation("菜品分页查询")
-    private Result<PageResult> page(DishPageQueryDTO dishPageQueryDTO){
+    public Result<PageResult> page(DishPageQueryDTO dishPageQueryDTO){
         PageResult pageResult = dishService.pageQuery(dishPageQueryDTO);
         return Result.success(pageResult);
     }
@@ -58,7 +58,7 @@ public class DishController {
      */
     @PostMapping("/status/{status}")
     @ApiOperation("菜品起售停售")
-    private Result dishStatus(@PathVariable Integer status, Long id){
+    public Result dishStatus(@PathVariable Integer status, Long id){
         dishService.dishStatus(id,status);
         return Result.success();
     }
@@ -70,7 +70,7 @@ public class DishController {
      */
     @PutMapping
     @ApiOperation("修改菜品")
-    private Result updateDish(@RequestBody DishDTO dishDTO){
+    public Result updateDish(@RequestBody DishDTO dishDTO){
         dishService.updateDish(dishDTO);
         return Result.success();
     }
@@ -82,7 +82,7 @@ public class DishController {
      */
     @GetMapping("/{id}")
     @ApiOperation("根据id查询菜品")
-    private Result<DishVO> getById(@PathVariable Long id){
+    public Result<DishVO> getById(@PathVariable Long id){
         DishVO dishVO = dishService.getById(id);
         return Result.success(dishVO);
     }
@@ -94,7 +94,7 @@ public class DishController {
      */
     @GetMapping("/list")
     @ApiOperation("根据分类id查询菜品")
-    private Result<List<Dish>> getByCateId(Long categoryId){
+    public Result<List<Dish>> getByCateId(Long categoryId){
         List<Dish> dishList = dishService.getByCateId(categoryId);
         return Result.success(dishList);
     }
@@ -106,7 +106,7 @@ public class DishController {
      */
     @DeleteMapping
     @ApiOperation("批量删除菜品")
-    private Result deleteByIds(@RequestParam List<Long> ids){
+    public Result deleteByIds(@RequestParam List<Long> ids){
         dishService.deleteByIds(ids);
         return Result.success();
     }

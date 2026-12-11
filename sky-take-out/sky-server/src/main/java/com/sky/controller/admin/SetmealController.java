@@ -28,7 +28,7 @@ public class SetmealController {
 
     @PostMapping
     @ApiOperation("新增套餐")
-    private Result addSetmeal(@RequestBody SetmealDTO setmealDTO){
+    public Result addSetmeal(@RequestBody SetmealDTO setmealDTO){
         setmealService.addSetmeal(setmealDTO);
         return Result.success();
     }
@@ -40,7 +40,7 @@ public class SetmealController {
      */
     @GetMapping("/page")
     @ApiOperation("分页查询")
-    private Result<PageResult> page(SetmealPageQueryDTO setmealPageQueryDTO){
+    public Result<PageResult> page(SetmealPageQueryDTO setmealPageQueryDTO){
         PageResult pageResult = setmealService.setmealQuery(setmealPageQueryDTO);
         return Result.success(pageResult);
     }
@@ -54,7 +54,7 @@ public class SetmealController {
      */
     @PostMapping("/status/{status}")
     @ApiOperation("套餐起售停售")
-    private Result setmealStatus(@PathVariable Integer status,Long id){
+    public Result setmealStatus(@PathVariable Integer status,Long id){
         setmealService.setmealStatus(status,id);
         return Result.success();
     }
@@ -66,7 +66,7 @@ public class SetmealController {
      */
     @DeleteMapping
     @ApiOperation("批量删除套餐")
-    private Result deleteByIds(@RequestParam List<Long> ids){
+    public Result deleteByIds(@RequestParam List<Long> ids){
         setmealService.deleteByIds(ids);
         return Result.success();
     }
@@ -78,7 +78,7 @@ public class SetmealController {
      */
     @GetMapping("/{id}")
     @ApiOperation("根据id查询套餐")
-    private Result<SetmealVO> getById(@PathVariable Long id){
+    public Result<SetmealVO> getById(@PathVariable Long id){
         SetmealVO setmealVO = setmealService.getById(id);
         return Result.success(setmealVO);
     }
@@ -90,7 +90,7 @@ public class SetmealController {
      */
     @PutMapping
     @ApiOperation("修改套餐")
-    private Result setmealUpdate(@RequestBody SetmealDTO setmealDTO){
+    public Result setmealUpdate(@RequestBody SetmealDTO setmealDTO){
         setmealService.setmealUpdate(setmealDTO);
         return Result.success();
     }

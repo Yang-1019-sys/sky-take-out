@@ -29,6 +29,13 @@ public interface ShoppingCartMapper {
 
     /**
      * 清空购物车
+     * @param userId
      */
-    void deleteAll();
+    void deleteAll(Long userId);
+
+    /**
+     * 删除购物车中一件商品
+     * @param shoppingCart
+     */
+    void deleteOne(ShoppingCart shoppingCart);
 }

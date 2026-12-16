@@ -81,4 +81,13 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         List<ShoppingCart> shoppingCartList = shoppingCartMapper.query(shoppingCart);
         return shoppingCartList;
     }
+
+
+    /**
+     * 清空购物车
+     */
+    @Override
+    public void deleteAll() {
+        shoppingCartMapper.deleteAll();
+    }
 }

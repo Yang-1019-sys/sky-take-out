@@ -74,4 +74,8 @@
         </where>
     </select>
 
+    <delete id="delete">
+        delete from address_book where id=#{id}
+    </delete>
+
 </mapper>

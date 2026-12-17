@@ -39,4 +39,10 @@ public interface AddressBookMapper {
      * @return
      */
     AddressBook queryOne(AddressBook addressBook);
+
+    /**
+     * 根据id删除地址
+     * @param id
+     */
+    void delete(Long id);
 }

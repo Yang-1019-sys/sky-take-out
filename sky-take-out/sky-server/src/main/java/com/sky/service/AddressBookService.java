@@ -18,4 +18,10 @@ public interface AddressBookService {
      * @return
      */
     List<AddressBook> getList(Long userId);
+
+    /**
+     * 设置默认地址
+     * @param addressBook
+     */
+    void defaultAddress(AddressBook addressBook);
 }

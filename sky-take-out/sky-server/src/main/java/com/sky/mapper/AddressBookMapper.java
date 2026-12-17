@@ -19,4 +19,16 @@ public interface AddressBookMapper {
      * @return
      */
     List<AddressBook> query(Long userId);
+
+    /**
+     * 修改所有地址为非默认
+     * @param addressBook
+     */
+    void updateAddresses(AddressBook addressBook);
+
+    /**
+     * 修改地址
+     * @param addressBook
+     */
+    void update(AddressBook addressBook);
 }

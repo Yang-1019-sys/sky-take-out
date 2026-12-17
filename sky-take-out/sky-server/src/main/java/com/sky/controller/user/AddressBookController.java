@@ -72,4 +72,16 @@ public class AddressBookController {
         return Result.error(MessageConstant.DEFAULT_ADDRESS_BOOK_IS_NULL);
     }
 
+    /**
+     * 根据id查询地址
+     * @param id
+     * @return
+     */
+    @GetMapping("/{id}")
+    @ApiOperation("根据id查询地址")
+    public Result<AddressBook> getAddress(@PathVariable Long id){
+        AddressBook addressBook = addressBookService.getAddress(id);
+        return Result.success(addressBook);
+    }
+
 }

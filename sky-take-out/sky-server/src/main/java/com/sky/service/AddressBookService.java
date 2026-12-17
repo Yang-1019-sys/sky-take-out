@@ -30,4 +30,11 @@ public interface AddressBookService {
      * @return
      */
     AddressBook getDefaultAddress();
+
+    /**
+     * 根据id查询地址
+     * @param id
+     * @return
+     */
+    AddressBook getAddress(Long id);
 }

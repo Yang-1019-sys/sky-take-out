@@ -81,4 +81,13 @@ public class AddressBookServiceImpl implements AddressBookService {
         AddressBook add = addressBookMapper.queryOne(addressBook);
         return add;
     }
+
+    /**
+     * 根据id修改地址
+     * @param addressBook
+     */
+    @Override
+    public void update(AddressBook addressBook) {
+        addressBookMapper.update(addressBook);
+    }
 }

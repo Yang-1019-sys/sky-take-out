@@ -59,4 +59,19 @@
         where id = #{id}
     </update>
 
+    <select id="queryOne" resultType="com.sky.entity.AddressBook">
+        select * from address_book
+        <where>
+            <if test="id != null">
+                and id = #{id}
+            </if>
+            <if test="userId != null">
+                and user_id = #{userId}
+            </if>
+            <if test="isDefault != null">
+                and is_default = #{isDefault}
+            </if>
+        </where>
+    </select>
+
 </mapper>

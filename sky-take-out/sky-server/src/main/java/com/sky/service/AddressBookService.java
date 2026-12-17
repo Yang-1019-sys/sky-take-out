@@ -24,4 +24,10 @@ public interface AddressBookService {
      * @param addressBook
      */
     void defaultAddress(AddressBook addressBook);
+
+    /**
+     * 查询默认地址
+     * @return
+     */
+    AddressBook getDefaultAddress();
 }

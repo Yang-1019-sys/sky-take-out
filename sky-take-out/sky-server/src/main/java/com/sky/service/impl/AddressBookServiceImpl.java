@@ -55,4 +55,17 @@ public class AddressBookServiceImpl implements AddressBookService {
         addressBook.setIsDefault(StatusConstant.ENABLE);
         addressBookMapper.update(addressBook);
     }
+
+    /**
+     * 查询默认地址
+     * @return
+     */
+    @Override
+    public AddressBook getDefaultAddress() {
+        AddressBook addressBook = new AddressBook();
+        addressBook.setUserId(BaseContext.getCurrentId());
+        addressBook.setIsDefault(StatusConstant.ENABLE);
+        addressBookMapper.queryOne(addressBook);
+        return addressBook;
+    }
 }

@@ -31,4 +31,10 @@ public interface AddressBookMapper {
      * @param addressBook
      */
     void update(AddressBook addressBook);
+
+    /**
+     * 查询默认地址
+     * @param addressBook
+     */
+    void queryOne(AddressBook addressBook);
 }

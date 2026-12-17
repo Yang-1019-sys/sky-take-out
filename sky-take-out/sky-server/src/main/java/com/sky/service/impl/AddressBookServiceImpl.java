@@ -65,8 +65,8 @@ public class AddressBookServiceImpl implements AddressBookService {
         AddressBook addressBook = new AddressBook();
         addressBook.setUserId(BaseContext.getCurrentId());
         addressBook.setIsDefault(StatusConstant.ENABLE);
-        addressBookMapper.queryOne(addressBook);
-        return addressBook;
+        AddressBook add = addressBookMapper.queryOne(addressBook);
+        return add;
     }
 
     /**

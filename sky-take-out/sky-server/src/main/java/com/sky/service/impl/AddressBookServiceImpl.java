@@ -106,6 +106,20 @@ public class AddressBookServiceImpl implements AddressBookService {
      */
     @Override
     public void deleteById(Long id) {
+        // 通过id获取地址，判断当前地址是否为默认地址
+        AddressBook addressBook = new AddressBook();
+        addressBook.setId(id);
+        AddressBook address= addressBookMapper.queryOne(addressBook);
         addressBookMapper.delete(id);
+        if(address.getIsDefault() == StatusConstant.ENABLE){
+            // 是 设置新地址
+            List<AddressBook> addressBookList = addressBookMapper.query(BaseContext.getCurrentId());
+            if(addressBookList.size()>0){
+                addressBookList.get(0).setIsDefault(StatusConstant.ENABLE);
+                addressBookMapper.update(addressBookList.get(0));
+            }
+
+        }
+
     }
 }

@@ -25,7 +25,16 @@ public class AddressBookServiceImpl implements AddressBookService {
     public void add(AddressBook addressBook) {
         addressBook.setUserId(BaseContext.getCurrentId());
         addressBook.setIsDefault(StatusConstant.DISABLE);
+        List<AddressBook> addressBookList = addressBookMapper.query(BaseContext.getCurrentId());
         addressBookMapper.insert(addressBook);
+        // mapper中数据回显，获取到id
+        // 当前没有地址时，将该地址改为默认地址
+        if(addressBookList.size() == 0){
+            // 修改状态
+            addressBook.setIsDefault(StatusConstant.ENABLE);
+            addressBookMapper.update(addressBook);
+        }
+
     }
 
     /**

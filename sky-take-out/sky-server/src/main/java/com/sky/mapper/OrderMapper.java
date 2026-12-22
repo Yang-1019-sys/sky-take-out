@@ -33,4 +33,11 @@ public interface OrderMapper {
      * @return
      */
     Page<Orders> pageQuery(OrdersPageQueryDTO ordersPageQueryDTO);
+
+    /**
+     * 通过id获取订单
+     * @param id
+     * @return
+     */
+    Orders getById(Long id);
 }

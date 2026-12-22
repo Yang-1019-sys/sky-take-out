@@ -195,7 +195,16 @@ public class OrderServiceImpl implements OrderService {
         OrderVO orderVO = new OrderVO();
         BeanUtils.copyProperties(orders, orderVO);
         orderVO.setOrderDetailList(orderDetailList);
-        
+
         return orderVO;
+    }
+
+    @Override
+    public void cancelOrder(Long id) {
+        Orders orders = new Orders();
+        orders.setId(id);
+        orders.setStatus(Orders.CANCELLED);
+
+        orderMapper.update(orders);
     }
 }

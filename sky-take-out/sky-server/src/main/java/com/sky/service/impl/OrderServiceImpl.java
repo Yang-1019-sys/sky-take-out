@@ -207,4 +207,26 @@ public class OrderServiceImpl implements OrderService {
 
         orderMapper.update(orders);
     }
+
+    /**
+     * 再来一单
+     * @param id
+     */
+    @Override
+    @Transactional
+    public void reOrder(Long id) {
+        // 查询当前订单详情
+        List<OrderDetail> orderDetailList = orderDetailMapper.queryById(id);
+        // 获取用户id
+        Long userId = BaseContext.getCurrentId();
+
+        for (OrderDetail orderDetail : orderDetailList) {
+           ShoppingCart shoppingCart = new ShoppingCart();
+           // 属性拷贝
+           BeanUtils.copyProperties(orderDetail, shoppingCart);
+           shoppingCart.setUserId(userId);
+           // 添加购物车
+            shoppingCartMapper.insert(shoppingCart);
+        }
+    }
 }

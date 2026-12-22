@@ -11,4 +11,17 @@ public interface OrderMapper {
      * @param orders
      */
     void insert(Orders orders);
+
+    /**
+     * 通过订单号查询
+     * @param orderNumber
+     * @return
+     */
+    Orders queryByNumber(String orderNumber);
+
+    /**
+     * 更新数据
+     * @param orders
+     */
+    void update(Orders orders);
 }

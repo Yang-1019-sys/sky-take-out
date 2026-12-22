@@ -2,18 +2,21 @@ package com.sky.service.impl;
 
 import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
+import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.entity.AddressBook;
 import com.sky.entity.OrderDetail;
 import com.sky.entity.Orders;
 import com.sky.entity.ShoppingCart;
 import com.sky.exception.AddressBookBusinessException;
+import com.sky.exception.OrderBusinessException;
 import com.sky.exception.ShoppingCartBusinessException;
 import com.sky.mapper.AddressBookMapper;
 import com.sky.mapper.OrderDetailMapper;
 import com.sky.mapper.OrderMapper;
 import com.sky.mapper.ShoppingCartMapper;
 import com.sky.service.OrderService;
+import com.sky.vo.OrderPaymentVO;
 import com.sky.vo.OrderSubmitVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -101,5 +104,41 @@ public class OrderServiceImpl implements OrderService {
                 .build();
 
         return orderSubmitVO;
+    }
+
+    /**
+     * 订单支付
+     * @param ordersPaymentDTO
+     * @return
+     */
+    @Override
+    public OrderPaymentVO payment(OrdersPaymentDTO ordersPaymentDTO) {
+        /**
+         *
+         *微信支付部分
+         *
+         */
+        // 假设微信支付已成功，更新订单状态
+        Orders orders = new Orders();
+        // 设置订单状态
+        orders.setStatus(orders.TO_BE_CONFIRMED);
+        // 设置结账时间
+        orders.setCheckoutTime(LocalDateTime.now());
+        // 设置支付状态
+        orders.setPayStatus(Orders.PAID);
+
+        // 通过订单号查询查询订单id
+        Orders ordersDB = orderMapper.queryByNumber(ordersPaymentDTO.getOrderNumber());
+        if (ordersDB == null) {
+            throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
+        }
+        // 获取订单id
+        orders.setId(ordersDB.getId());
+
+        // 更新数据
+        orderMapper.update(orders);
+        OrderPaymentVO orderPaymentVO = new OrderPaymentVO();
+        orderPaymentVO.setPackageStr(String.valueOf(Orders.PAID));
+        return orderPaymentVO;
     }
 }

@@ -15,7 +15,7 @@
     </insert>
 
     <select id="queryByNumber" resultType="com.sky.entity.Orders">
-        select * from orders where number=#{number}
+        select * from orders where number=#{orderNumber}
     </select>
 
     <update id="update">
@@ -54,4 +54,19 @@
         </set>
         where id = #{id}
     </update>
+    
+    <select id="pageQuery" resultType="com.sky.entity.Orders">
+        select * from orders 
+        <where>
+            <if test="number != null">
+                and number = #{number}
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="userId != null">
+                and user_id = #{userId}
+            </if>
+        </where>
+    </select>
 </mapper>

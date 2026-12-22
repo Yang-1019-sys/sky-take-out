@@ -1,7 +1,10 @@
 package com.sky.service.impl;
 
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
+import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.entity.AddressBook;
@@ -15,9 +18,11 @@ import com.sky.mapper.AddressBookMapper;
 import com.sky.mapper.OrderDetailMapper;
 import com.sky.mapper.OrderMapper;
 import com.sky.mapper.ShoppingCartMapper;
+import com.sky.result.PageResult;
 import com.sky.service.OrderService;
 import com.sky.vo.OrderPaymentVO;
 import com.sky.vo.OrderSubmitVO;
+import com.sky.vo.OrderVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -140,5 +145,40 @@ public class OrderServiceImpl implements OrderService {
         OrderPaymentVO orderPaymentVO = new OrderPaymentVO();
         orderPaymentVO.setPackageStr(String.valueOf(Orders.PAID));
         return orderPaymentVO;
+    }
+
+    /**
+     * 查询历史订单
+     * @param ordersPageQueryDTO
+     * @return
+     */
+    @Override
+    public PageResult showHistoryOrders(OrdersPageQueryDTO ordersPageQueryDTO) {
+        // 设置分页
+        PageHelper.startPage(ordersPageQueryDTO.getPage(),ordersPageQueryDTO.getPageSize());
+        // 填充用户id
+        ordersPageQueryDTO.setUserId(BaseContext.getCurrentId());
+        // 查询订单表
+        Page<Orders> page = orderMapper.pageQuery(ordersPageQueryDTO);
+
+        List<OrderVO> records = new ArrayList<>();
+
+        if(page != null && page.size()>0){
+            for (Orders orders : page) {
+                // 查询订单详细表
+                List<OrderDetail> orderDetailList = orderDetailMapper.queryById(orders.getId());
+                // 封装orderVO
+                OrderVO orderVO = new OrderVO();
+                BeanUtils.copyProperties(orders, orderVO);
+                orderVO.setOrderDetailList(orderDetailList);
+
+                records.add(orderVO);
+            }
+        }
+
+
+
+        PageResult pageResult = new PageResult(page.getTotal(),records);
+        return pageResult;
     }
 }

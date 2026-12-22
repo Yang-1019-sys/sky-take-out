@@ -13,4 +13,11 @@ public interface OrderDetailMapper {
      * @param orderDetailList
      */
     void insertBatch(List<OrderDetail> orderDetailList);
+
+    /**
+     * 根据id查询订单明细
+     * @param orderId
+     * @return
+     */
+    List<OrderDetail> queryById(Long orderId);
 }

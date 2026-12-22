@@ -203,6 +203,30 @@ public class OrderServiceImpl implements OrderService {
     public void cancelOrder(Long id) {
         Orders orders = new Orders();
         orders.setId(id);
+        // 查询订单获取订单状态
+        Orders ordersDB = orderMapper.getById(id);
+        // 是否存在当前订单
+        if (ordersDB == null) {
+            throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
+        }
+
+        // 判断订单状态
+        // 待支付时，直接取消
+        // 待接单时,可退款取消
+        if(ordersDB.getStatus() == Orders.TO_BE_CONFIRMED ){
+            /**
+             * 退款操作
+             */
+            // 支付状态改为退款
+            orders.setPayStatus(Orders.REFUND);
+
+        }else if(ordersDB.getStatus() > Orders.TO_BE_CONFIRMED){
+            // 其他状态时，无法取消，致电商家
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+
+        orders.setCancelTime(LocalDateTime.now());
+        orders.setCancelReason("用户取消订单");
         orders.setStatus(Orders.CANCELLED);
 
         orderMapper.update(orders);

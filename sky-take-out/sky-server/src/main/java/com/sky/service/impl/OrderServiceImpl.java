@@ -253,4 +253,35 @@ public class OrderServiceImpl implements OrderService {
             shoppingCartMapper.insert(shoppingCart);
         }
     }
+
+    /**
+     * 管理端搜索订单
+     * @param ordersPageQueryDTO
+     * @return
+     */
+    @Override
+    public PageResult conditionSearch(OrdersPageQueryDTO ordersPageQueryDTO) {
+        // 设置分页
+        PageHelper.startPage(ordersPageQueryDTO.getPage(),ordersPageQueryDTO.getPageSize());
+        // 查询订单表
+        Page<Orders> page = orderMapper.pageQuery(ordersPageQueryDTO);
+
+        List<OrderVO> records = new ArrayList<>();
+
+        if(page != null && page.size()>0){
+            for (Orders orders : page) {
+                // 查询订单详细表
+                List<OrderDetail> orderDetailList = orderDetailMapper.queryById(orders.getId());
+                // 封装orderVO
+                OrderVO orderVO = new OrderVO();
+                BeanUtils.copyProperties(orders, orderVO);
+                orderVO.setOrderDetailList(orderDetailList);
+
+                records.add(orderVO);
+            }
+        }
+
+        PageResult pageResult = new PageResult(page.getTotal(),records);
+        return pageResult;
+    }
 }

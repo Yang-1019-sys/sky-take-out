@@ -40,4 +40,11 @@ public interface OrderMapper {
      * @return
      */
     Orders getById(Long id);
+
+    /**
+     * 数量统计
+     * @param toBeConfirmed
+     * @return
+     */
+    Integer countStatus(Integer toBeConfirmed);
 }

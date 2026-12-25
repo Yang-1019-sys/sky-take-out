@@ -5,6 +5,8 @@ import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.entity.Orders;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.Map;
+
 @Mapper
 public interface OrderMapper {
 
@@ -47,4 +49,11 @@ public interface OrderMapper {
      * @return
      */
     Integer countStatus(Integer toBeConfirmed);
+
+    /**
+     * 统计当天营业额
+     * @param map
+     * @return
+     */
+    Double sumByMap(Map map);
 }

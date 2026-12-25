@@ -4,6 +4,7 @@ import com.sky.entity.Orders;
 import com.sky.mapper.OrderMapper;
 import com.sky.mapper.UserMapper;
 import com.sky.service.ReportService;
+import com.sky.vo.OrderReportVO;
 import com.sky.vo.TurnoverReportVO;
 import com.sky.vo.UserReportVO;
 import org.apache.commons.lang3.StringUtils;
@@ -116,5 +117,70 @@ public class ReportServiceImpl implements ReportService {
 
         UserReportVO userReportVO = new UserReportVO(dates,totalUsers,newUsers);
         return userReportVO;
+    }
+
+    /**
+     * 统计一段时间内的订单数据
+     * @param begin
+     * @param end
+     * @return
+     */
+    @Override
+    public OrderReportVO getOrdersStatistics(LocalDate begin, LocalDate end) {
+        // 日期
+        List<LocalDate> dateList = new ArrayList<>();
+        dateList.add(begin);
+        while(!begin.equals(end)){
+            // 计算日期
+            begin = begin.plusDays(1);
+            dateList.add(begin);
+        }
+        // 每日订单数
+        List<Integer> orderCountList = new ArrayList<>();
+        // 每日有效订单数
+        List<Integer> validOrderCountList = new ArrayList<>();
+
+        for(LocalDate date:dateList){
+            LocalDateTime beginTime = LocalDateTime.of(date, LocalTime.MIN);
+            LocalDateTime endTime = LocalDateTime.of(date, LocalTime.MAX);
+
+            Map map = new HashMap();
+            map.put("begin",beginTime);
+            map.put("end",endTime);
+            // 每日订单数
+            Integer orderCount = orderMapper.countByMap(map);
+            // 每日有效订单数
+            map.put("status", Orders.COMPLETED);
+            Integer validOrderCount = orderMapper.countByMap(map);
+
+            // 放入相应集合
+            orderCountList.add(orderCount);
+            validOrderCountList.add(validOrderCount);
+        }
+
+        // 订单总数
+        Integer totalOrderCount = 0;
+        for (int i = 0; i < orderCountList.size(); i++) {
+           totalOrderCount = totalOrderCount + orderCountList.get(i);
+       }
+
+        // 有效订单数
+        Integer totalValidOrderCount = 0;
+        for (int i = 0; i < validOrderCountList.size(); i++) {
+            totalValidOrderCount = totalValidOrderCount + validOrderCountList.get(i);
+        }
+
+        // 订单完成率
+        Double orderCompletionRate = 0.0;
+        if(totalOrderCount != 0){
+            orderCompletionRate = totalValidOrderCount.doubleValue() / totalOrderCount;
+        }
+
+        // 封装vo对象
+        String dates = StringUtils.join(dateList, ',');
+        String orderCounts = StringUtils.join(orderCountList, ',');
+        String validOrderCounts = StringUtils.join(validOrderCountList, ',');
+        OrderReportVO orderReportVO = new OrderReportVO(dates,orderCounts,validOrderCounts,totalOrderCount,totalValidOrderCount,orderCompletionRate);
+        return orderReportVO;
     }
 }

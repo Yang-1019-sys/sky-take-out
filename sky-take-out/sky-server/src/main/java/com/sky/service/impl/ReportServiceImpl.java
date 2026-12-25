@@ -2,8 +2,10 @@ package com.sky.service.impl;
 
 import com.sky.entity.Orders;
 import com.sky.mapper.OrderMapper;
+import com.sky.mapper.UserMapper;
 import com.sky.service.ReportService;
 import com.sky.vo.TurnoverReportVO;
+import com.sky.vo.UserReportVO;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -21,6 +23,8 @@ public class ReportServiceImpl implements ReportService {
 
     @Autowired
     private OrderMapper orderMapper;
+    @Autowired
+    private UserMapper userMapper;
 
     /**
      * 统计一段时间内的营业额
@@ -63,5 +67,54 @@ public class ReportServiceImpl implements ReportService {
 
         TurnoverReportVO turnoverReportVO = new TurnoverReportVO(dates,turnovers);
         return turnoverReportVO;
+    }
+
+    /**
+     * 用户统计
+     * @param begin
+     * @param end
+     * @return
+     */
+    @Override
+    public UserReportVO getUserStatistics(LocalDate begin, LocalDate end) {
+        // 日期，存放从开始到结束的日期
+        List<LocalDate> dateList = new ArrayList<>();
+        dateList.add(begin);
+        while(!begin.equals(end)){
+            // 计算日期
+            begin = begin.plusDays(1);
+            dateList.add(begin);
+        }
+
+        // 用户总量
+        List<Integer> totalUserList = new ArrayList<>();
+        // 新增用户
+        List<Integer> newUserList = new ArrayList<>();
+
+        for(LocalDate date:dateList){
+            LocalDateTime beginTime = LocalDateTime.of(date, LocalTime.MIN);
+            LocalDateTime endTime = LocalDateTime.of(date, LocalTime.MAX);
+
+            Map map = new HashMap();
+            map.put("end",endTime);
+            // 总用户数量，此时只有结束日期，统计到总数
+            Integer totalUser = userMapper.countByMap(map);
+            // 每天新增用户数量
+            map.put("begin",beginTime);
+            Integer newUser = userMapper.countByMap(map);
+            // 放入相应集合
+            totalUserList.add(totalUser);
+            newUserList.add(newUser);
+        }
+
+        // 封装vo对象
+        // 将日期集合构建为返回值类型的String dateList
+        // 导入工具类org.apache.commons.lang3.StringUtils
+        String dates = StringUtils.join(dateList, ',');
+        String totalUsers = StringUtils.join(totalUserList, ',');
+        String newUsers = StringUtils.join(newUserList, ',');
+
+        UserReportVO userReportVO = new UserReportVO(dates,totalUsers,newUsers);
+        return userReportVO;
     }
 }

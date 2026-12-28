@@ -1,10 +1,12 @@
 package com.sky.service.impl;
 
+import com.sky.dto.GoodsSalesDTO;
 import com.sky.entity.Orders;
 import com.sky.mapper.OrderMapper;
 import com.sky.mapper.UserMapper;
 import com.sky.service.ReportService;
 import com.sky.vo.OrderReportVO;
+import com.sky.vo.SalesTop10ReportVO;
 import com.sky.vo.TurnoverReportVO;
 import com.sky.vo.UserReportVO;
 import org.apache.commons.lang3.StringUtils;
@@ -182,5 +184,35 @@ public class ReportServiceImpl implements ReportService {
         String validOrderCounts = StringUtils.join(validOrderCountList, ',');
         OrderReportVO orderReportVO = new OrderReportVO(dates,orderCounts,validOrderCounts,totalOrderCount,totalValidOrderCount,orderCompletionRate);
         return orderReportVO;
+    }
+
+    /**
+     * 统计一段时间内的销量排名top10
+     * @param begin
+     * @param end
+     * @return
+     */
+    @Override
+    public SalesTop10ReportVO getTop10(LocalDate begin, LocalDate end) {
+        LocalDateTime beginTime = LocalDateTime.of(begin, LocalTime.MIN);
+        LocalDateTime endTime = LocalDateTime.of(end, LocalTime.MAX);
+
+        Map map = new HashMap();
+        map.put("begin",beginTime);
+        map.put("end",endTime);
+        map.put("status", Orders.COMPLETED);
+        List<GoodsSalesDTO> salesTop10 = orderMapper.getSaleTop10(map);
+        // 处理查询到的结果
+        List<String> goodsList = new ArrayList<>();
+        List<String> numbersList = new ArrayList<>();
+        for(GoodsSalesDTO goods:salesTop10){
+            goodsList.add(goods.getName());
+            numbersList.add(String.valueOf(goods.getNumber()));
+        }
+        // 封装vo对象
+        String goods = StringUtils.join(goodsList, ',');
+        String numbers = StringUtils.join(numbersList, ',');
+        SalesTop10ReportVO salesTop10ReportVO = new SalesTop10ReportVO(goods,numbers);
+        return salesTop10ReportVO;
     }
 }

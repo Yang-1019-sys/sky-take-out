@@ -30,6 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class OrderServiceImpl implements OrderService {
@@ -271,10 +272,19 @@ public class OrderServiceImpl implements OrderService {
             for (Orders orders : page) {
                 // 查询订单详细表
                 List<OrderDetail> orderDetailList = orderDetailMapper.queryById(orders.getId());
+
+                // 将订单信息拼接字符串
+                List<String> orderDishList = orderDetailList.stream().map(x ->{
+                    String orderDish = x.getName()+"*"+x.getNumber()+";";
+                    return orderDish;
+                }).collect(Collectors.toList());
+
+                String orderDishes = orderDishList.stream().collect(Collectors.joining(","));
                 // 封装orderVO
                 OrderVO orderVO = new OrderVO();
                 BeanUtils.copyProperties(orders, orderVO);
                 orderVO.setOrderDetailList(orderDetailList);
+                orderVO.setOrderDishes(orderDishes);
 
                 records.add(orderVO);
             }

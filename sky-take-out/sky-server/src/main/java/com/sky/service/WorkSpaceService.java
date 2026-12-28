@@ -1,6 +1,7 @@
 package com.sky.service;
 
 import com.sky.vo.BusinessDataVO;
+import com.sky.vo.DishOverViewVO;
 import com.sky.vo.OrderOverViewVO;
 
 import java.time.LocalDateTime;
@@ -22,4 +23,10 @@ public interface WorkSpaceService {
      * @return
      */
     OrderOverViewVO getOverviewOrders(LocalDateTime begin, LocalDateTime end);
+
+    /**
+     * 查询菜品总览
+     * @return
+     */
+    DishOverViewVO dishOverView();
 }

@@ -3,7 +3,9 @@ package com.sky.controller.admin;
 import com.sky.result.Result;
 import com.sky.service.WorkSpaceService;
 import com.sky.vo.BusinessDataVO;
+import com.sky.vo.DishOverViewVO;
 import com.sky.vo.OrderOverViewVO;
+import com.sky.vo.SetmealOverViewVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -58,4 +60,16 @@ public class WorkSpaceController {
         OrderOverViewVO orderOverViewVO = workSpaceService.getOverviewOrders(begin, end);
         return Result.success(orderOverViewVO);
     }
+
+    /**
+     * 查询菜品总览
+     * @return
+     */
+    @GetMapping("/overviewDishes")
+    @ApiOperation("查询菜品总览")
+    public Result<DishOverViewVO> dishOverView(){
+        DishOverViewVO dishOverViewVO = workSpaceService.dishOverView();
+        return Result.success(dishOverViewVO);
+    }
+
 }

@@ -5,6 +5,7 @@ import com.sky.mapper.OrderMapper;
 import com.sky.mapper.UserMapper;
 import com.sky.service.WorkSpaceService;
 import com.sky.vo.BusinessDataVO;
+import com.sky.vo.OrderOverViewVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -67,5 +68,35 @@ public class WorkSpaceServiceImpl implements WorkSpaceService {
 
         BusinessDataVO businessDataVO = new BusinessDataVO(turnover,validOrderCount,orderCompleteRate,unitPrice,newUsers);
         return businessDataVO;
+    }
+
+    /**
+     * 查询订单管理数据
+     * @param begin
+     * @param end
+     * @return
+     */
+    @Override
+    public OrderOverViewVO getOverviewOrders(LocalDateTime begin, LocalDateTime end) {
+        Map map = new HashMap();
+        map.put("begin",begin);
+        map.put("end",end);
+        // 全部订单
+        Integer allOrders = orderMapper.countByMap(map);
+        //待接单数量
+        map.put("status", Orders.TO_BE_CONFIRMED);
+        Integer waitingOrders = orderMapper.countByMap(map);
+        //待派送数量
+        map.put("status", Orders.CONFIRMED);
+        Integer deliveredOrders = orderMapper.countByMap(map);
+        //已完成数量
+        map.put("status", Orders.COMPLETED);
+        Integer completedOrders = orderMapper.countByMap(map);
+        //已取消数量
+        map.put("status", Orders.CANCELLED);
+        Integer cancelledOrders = orderMapper.countByMap(map);
+
+        OrderOverViewVO orderOverViewVO = new OrderOverViewVO(waitingOrders,deliveredOrders,completedOrders,cancelledOrders,allOrders);
+        return orderOverViewVO;
     }
 }

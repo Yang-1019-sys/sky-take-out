@@ -4,11 +4,13 @@ import com.sky.constant.StatusConstant;
 import com.sky.entity.Orders;
 import com.sky.mapper.DishMapper;
 import com.sky.mapper.OrderMapper;
+import com.sky.mapper.SetmealMapper;
 import com.sky.mapper.UserMapper;
 import com.sky.service.WorkSpaceService;
 import com.sky.vo.BusinessDataVO;
 import com.sky.vo.DishOverViewVO;
 import com.sky.vo.OrderOverViewVO;
+import com.sky.vo.SetmealOverViewVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -25,6 +27,8 @@ public class WorkSpaceServiceImpl implements WorkSpaceService {
     private UserMapper userMapper;
     @Autowired
     private DishMapper dishMapper;
+    @Autowired
+    private SetmealMapper setmealMapper;
 
     /**
      * 查询今日运营数据
@@ -121,5 +125,23 @@ public class WorkSpaceServiceImpl implements WorkSpaceService {
 
         DishOverViewVO dishOverViewVO = new DishOverViewVO(sold, discontinued);
         return dishOverViewVO;
+    }
+
+    /**
+     * 查询套餐数量
+     * @return
+     */
+    @Override
+    public SetmealOverViewVO setmealOverView() {
+        Map map = new HashMap();
+        // 起售菜品数量
+        map.put("status", StatusConstant.ENABLE);
+        Integer sold = setmealMapper.countByMap(map);
+        // 停售菜品数量
+        map.put("status", StatusConstant.DISABLE);
+        Integer discontinued = setmealMapper.countByMap(map);
+
+        SetmealOverViewVO setmealOverViewVO = new SetmealOverViewVO(sold, discontinued);
+        return setmealOverViewVO;
     }
 }

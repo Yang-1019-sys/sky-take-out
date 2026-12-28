@@ -85,4 +85,13 @@
         select sd.name, sd.copies, d.image, d.description from setmeal_dish sd join dish d on sd.dish_id = d.id where sd.setmeal_id = #{setmealId}
     </select>
 
+    <select id="countByMap" resultType="java.lang.Integer">
+        select count(id) from category
+        <where>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+        </where>
+    </select>
+
 </mapper>

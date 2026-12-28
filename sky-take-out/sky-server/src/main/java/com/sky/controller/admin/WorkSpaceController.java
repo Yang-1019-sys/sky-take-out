@@ -72,4 +72,15 @@ public class WorkSpaceController {
         return Result.success(dishOverViewVO);
     }
 
+    /**
+     * 查询套餐总览
+     * @return
+     */
+    @GetMapping("overviewSetmeals")
+    @ApiOperation("查询套餐总览")
+    public Result<SetmealOverViewVO> setmealOverView(){
+        SetmealOverViewVO setmealOverViewVO = workSpaceService.setmealOverView();
+        return Result.success(setmealOverViewVO);
+    }
+
 }

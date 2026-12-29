@@ -150,6 +150,14 @@ public class OrderServiceImpl implements OrderService {
         orderMapper.update(orders);
         OrderPaymentVO orderPaymentVO = new OrderPaymentVO();
         orderPaymentVO.setPackageStr(String.valueOf(Orders.PAID));
+
+        // 来单提醒
+        Map map = new HashMap();
+        map.put("type", 1);//2代表用户催单
+        map.put("orderId", orders.getId());
+        map.put("content", "订单号：" + ordersPaymentDTO.getOrderNumber());
+        webSocketServer.sendToAllClient(JSON.toJSONString(map));
+
         return orderPaymentVO;
     }
 

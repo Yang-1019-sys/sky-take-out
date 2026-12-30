@@ -65,7 +65,7 @@ public class WorkSpaceServiceImpl implements WorkSpaceService {
         // 平均客单价
         Double unitPrice = 0.0;
 
-        if (totalOrderCount != null && validOrderCount != null) {
+        if (totalOrderCount != 0 && validOrderCount != 0) {
             // 订单完成率
             orderCompleteRate = validOrderCount.doubleValue() / totalOrderCount;
             // 平均客单价
